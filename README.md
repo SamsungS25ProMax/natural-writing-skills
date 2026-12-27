@@ -59,3 +59,12 @@ Upload the self-contained merged Markdown files directly from `exports/`:
 ## License
 
 MIT License — see [LICENSE](./LICENSE).
+
+## What's New in v2
+
+- **In-Character Dark & Gallows Humor (`naturalwriter`):** Replaced the overbroad §B.3 serious-moment ban so winking authorial meta-snark stays banned while morbid, nervous, or coping humor thrives across Blunt, Formal, Quiet, and Irreverent temperaments—including jokes that misfire into awkward silence.
+- **Bounded Unpredictability + `Never-Breaks` (`naturalwriter`):** Upgraded the §6 Scene-Entry Anchor to `[Voice | Stress/Residue | 1-2 Never-Breaks]` so characters can take non-optimal, in-character swerves without breaking canon.
+- **Failed Conversational Bids & Altered-State Mechanics (`naturalwriter`):** Added failed-bid realism (zero per-scene quotas) and altered-state cognitive patterns (intoxication, severe fatigue, fever) to `dialogue-engine.md`.
+- **Beat-Level AI Plot-Rail Check (`naturalwriter`):** Added an Asymmetric Exit check to Judge Pass A to catch predictable `friction -> neat confession -> mutual softening` rails.
+- **Bundled Deterministic Auditor (`naturalprose/scripts/audit_prose.py`):** Zero-dependency Python script (`--mode report|story`, `--allow-low-burstiness`) with `±7w` context snippets for `-ing` riders and `A, B, and C` chains.
+- **Unified 2-Pass Blind Judge Architecture (`>= 600w`) & Inline Hard Gates:** Collapsed stacked story audits from 3 passes to 2 parallel passes (`Keep_Union`), added 10-line Hard Gates + 5-line Handoff Blocks to both `SKILL.md` files, and fixed the 3-verb action chain in `story-narration-mode.md` Example 2.
