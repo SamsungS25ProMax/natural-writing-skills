@@ -1,20 +1,31 @@
-<!-- FILE: naturalprose/SKILL.md -->
-
 ---
 name: naturalprose
-description: >-
-  Write and revise human-grade non-dialogue prose for both project reports and
-  academic assignments (alone or paired with humanizer) and fiction story
-  narration (paired with naturalwriter and creative-writing). Grounded in
-  empirical human burstiness, uneven paragraph geometry, finite-verb endings,
-  exact noun stability, and concrete specifics, with zero homoglyphs, fake
-  typos, or grammar degradation. Use when drafting or fixing stiff, uniform,
-  or AI-sounding exposition, technical reports, essays, or narrative prose.
+description: Write and revise human-grade non-dialogue prose for both project reports and academic assignments (alone or paired with humanizer) and fiction story narration (paired with naturalwriter and creative-writing). Grounded in empirical human burstiness, uneven paragraph geometry, finite-verb endings, exact noun stability, concrete specifics, and a bundled deterministic stylometric audit script, with zero homoglyphs, fake typos, or grammar degradation. Use when drafting or fixing stiff, uniform, or AI-sounding exposition, technical reports, essays, or narrative prose.
 ---
+# NaturalProse v2
 
-# NaturalProse
+Produce clean, publication-grade human non-dialogue prose across project reports, academic assignments, and fiction narration using measurable structural habits and deterministic verification.
 
-Produce clean, publication-grade human non-dialogue prose across project reports, academic assignments, and fiction narration using measurable structural habits from empirical human writing.
+## 10-Line Hard Gate (Always Active)
+
+- **Sentence Burstiness:** Target a mean adjacent sentence-length jump (`|Delta|`) of 8 to 12 words (use `--allow-low-burstiness` only for intentionally sparse scenes); break up uniform 18 to 24 word monotone runs.
+- **Paragraph Asymmetry:** Mix 1-2 sentence anchor paragraphs with 5-8 sentence developed blocks; never stack 4+ identical-sized paragraphs in a row.
+- **Finite-Verb Endings:** Keep trailing participial `-ing` riders (`highlighting`, `underscoring`, `casting`, `leaving`) at `<= 0.3` per 1,000 words (near zero); split into a second finite-verb sentence or cut.
+- **Zero Structural Crutches:** Keep zero prose em-dashes (`U+2014`), near-zero copula avoidance (`serves as`, `stands as`), zero `"not X, but Y"` narration contrasts, zero decorative triads or 3-verb action chains, and zero bow-tie or `"Overall, these findings..."` closers.
+- **Exact Noun Stability:** Repeat exact technical terms, metrics, and character names; drop synonym-cycling and epithet-cycling (`the taller man`, `the framework` -> `the solution`).
+- **Plain Precision:** Use plain copulas (`is`, `was`), mid-sentence pivots (`"This method, however,..."`), concrete specifics, and calibrated hedges (`may`, `often`, `fairly`) over prestige buzzwords (`delve`, `pivotal`, `underscore`, `seamless`, `robust`).
+- **Hard Stops:** End paragraphs, sections, and scenes on the final data point, limitation, concrete physical action, or unresolved image.
+- **Strict Integrity:** Zero homoglyphs, invisible Unicode, deliberate typos, broken grammar, or thesaurus-spinning.
+- **Ask Before Guessing:** If scope, citation style, locked terminology, or POV/tense is missing and material, state a brief default and ask once in one compact block.
+- **Script + Blind Audit (`>= 600w`):** Run `python3 scripts/audit_prose.py <file> --mode report|story` first, then run blind judge audit (Judge Template A for reports; unified Pass A + Pass B with `Keep_Union` when stacked with `naturalwriter`).
+
+## Cross-Skill Handoff Block
+
+- **Report Mode (`naturalprose` alone or + `humanizer`):** `naturalprose` drives structure, burstiness, paragraph geometry, noun stability, and section drafting; `humanizer` runs optional final lexical cleanup while protecting burstiness and exact terms. Never load `naturalwriter` for academic reports.
+- **Story Mode (`naturalprose` + `naturalwriter` + `creative-writing`):** `naturalprose` owns non-dialogue narrative prose geometry, finite verbs, noun stability, concrete grounding, hard stops, and `scripts/audit_prose.py`; `naturalwriter` owns spoken dialogue, character psychology, L2 voices, and `Keep_A`.
+- **Unified 2-Pass Story Audit (`>= 600w`):** Do not spawn a separate third judge when stacked; fold Story Narration checks into `naturalwriter` Pass A alongside Pass B, protecting `Keep_Union = Keep_A U Keep_B` across at most 2 total rounds.
+- **Canonical Precedence Home:** This skill's [references/prose-audit-and-judges.md](./references/prose-audit-and-judges.md) holds the single canonical cross-skill precedence matrix.
+- **Deterministic Tooling:** Always run [scripts/audit_prose.py](./scripts/audit_prose.py) before final polish on drafts `>= 600 words`.
 
 ## Progressive Loading Map
 
@@ -22,51 +33,29 @@ Load only the reference module(s) needed for the current pass:
 
 | Need | Load Module |
 | :--- | :--- |
-| Empirical 6-PDF human corpus benchmarks, burstiness targets, finite-verb syntax, noun stability, and connector mechanics | [references/empirical-mechanics.md](./references/empirical-mechanics.md) |
-| Report Mode: FYPs, project reports, literature reviews, methodology, results, essays, citations, and calibrated hedging | [references/report-and-assignment-mode.md](./references/report-and-assignment-mode.md) |
-| Story Narration Mode: non-dialogue beats around dialogue, POV grounding, killing atmospheric `-ing` tails and epithet cycling, hard scene stops | [references/story-narration-mode.md](./references/story-narration-mode.md) |
-| Quantitative stylometric self-check, blind subagent judge templates (Report & Story), and skill compatibility/precedence matrix | [references/prose-audit-and-judges.md](./references/prose-audit-and-judges.md) |
-
-## Core Empirical Rules
-
-1. **Drive Sentence Burstiness and Paragraph Asymmetry.**
-   - Target a mean adjacent sentence-length jump (`|Δ|`) of **8 to 12 words** across consecutive sentences. Pair short 5 to 9 word declarative anchors with fuller 22 to 32 word sentences carrying concrete detail, data, or reasoning; break up uniform 18 to 24 word monotone runs.
-   - Vary paragraph geometry deliberately: mix 1 to 2 sentence anchor paragraphs with 5 to 8 sentence developed blocks. Never stack 4+ identical-sized paragraphs in a row.
-2. **End Clauses on Finite Verbs.**
-   - Keep trailing participial `-ing` riders (`highlighting`, `underscoring`, `ensuring`, `demonstrating`, `reflecting`, `fostering`, `casting`, `leaving`) at **<= 0.3 per 1,000 words** (near zero). Split tacked-on commentary into a second finite-verb sentence or cut it.
-3. **Eliminate Structural AI Crutches.**
-   - Keep **zero** em-dash prose crutches (`U+2014`), near-zero copula avoidance (`serves as`, `stands as`, `plays a key role`), zero `"not X, but Y"` narration contrasts (rare justified factual corrections in reports only), zero decorative abstract triads, and zero `"Overall, these findings..."` or bow-tie moral closers.
-   - End paragraphs, sections, and scenes on the final data point, limitation, concrete physical action, or unresolved detail.
-4. **Lock Exact Noun Stability and Plain Precision.**
-   - Repeat exact technical terms, systems, metrics, and character names; drop synonym-cycling and epithet-cycling (`the taller man`, `the framework` -> `the solution`).
-   - Favor plain copulas (`is`, `was`), direct connectors or mid-sentence pivots (`"This method, however,..."`), concrete specifics, and calibrated hedges (`may`, `often`, `usually`, `fairly`) ahead of inflated prestige lexicon (`delve`, `pivotal`, `testament`, `underscore`, `seamless`, `robust`).
-5. **Strict Integrity Rule.**
-   - Never use homoglyph character swaps, invisible Unicode characters, deliberate typos, broken grammar, or paraphraser word-spinning. Every revision must preserve factual accuracy and keep prose clean and publication-grade.
-6. **Ask Before Guessing.**
-   - When scope, target audience/register, citation style, length target, fixed technical terminology, or fiction POV/tense is unspecified and would materially change the draft, state a brief default assumption and ask only the essential clarifying questions in one compact turn before writing.
+| Empirical human corpus benchmarks, burstiness targets, finite-verb syntax, noun stability | [references/empirical-mechanics.md](./references/empirical-mechanics.md) |
+| Report Mode: FYPs, technical reports, literature reviews, methodology, results, citations | [references/report-and-assignment-mode.md](./references/report-and-assignment-mode.md) |
+| Story Narration Mode: non-dialogue beats, POV grounding, killing `-ing` tails and 3-verb chains | [references/story-narration-mode.md](./references/story-narration-mode.md) |
+| Deterministic audit script CLI, blind judge templates, canonical skill precedence matrix | [references/prose-audit-and-judges.md](./references/prose-audit-and-judges.md) |
+| Bundled deterministic Python stylometric & hygiene auditor | [scripts/audit_prose.py](./scripts/audit_prose.py) |
 
 ## Dual-Mode Execution Workflow
 
 ### Mode A: Reports, Assignments & Technical Writing
+
 1. **Calibrate Scope:** Confirm section purpose, academic/technical register, citation format, and locked terminology (ask once if missing).
 2. **Load Modules:** Read [references/empirical-mechanics.md](./references/empirical-mechanics.md) and [references/report-and-assignment-mode.md](./references/report-and-assignment-mode.md).
-3. **Draft:** Write with concrete data/specifics, stable terms, 8 to 12 word adjacent sentence jumps, uneven paragraph geometry, finite-verb endings, and hard stops.
-4. **Audit:** Run the Quantitative Self-Check in [references/prose-audit-and-judges.md](./references/prose-audit-and-judges.md). For full sections or revision requests, spawn a blind subagent using **Judge Template A** (cap at 2 revision rounds). Optionally finish with a light `humanizer` phrase sweep while protecting burstiness and exact terms.
+3. **Draft:** Write with concrete data/specifics, stable terms, 8-12 word adjacent sentence jumps, uneven paragraph geometry, finite-verb endings, and hard stops.
+4. **Audit:** Run `python3 scripts/audit_prose.py <file> --mode report`. For full sections (`>= 600w`) or revisions, spawn a blind subagent using **Judge Template A** (cap at 2 revision rounds). Optionally finish with a light `humanizer` sweep while protecting burstiness and exact terms.
 
 ### Mode B: Story Narration (Non-Dialogue Prose)
+
 1. **Calibrate POV & Voice:** Confirm POV, tense, genre tone, and canonical character names alongside `naturalwriter`.
 2. **Load Modules:** Read [references/empirical-mechanics.md](./references/empirical-mechanics.md) and [references/story-narration-mode.md](./references/story-narration-mode.md).
 3. **Draft Narration:** Shape non-dialogue beats around dialogue with rhythmic jumps, finite verbs, stable names/pronouns, grounded sensory detail, zero essay connectors, and hard scene stops.
-4. **Audit:** Run the Quantitative Self-Check in [references/prose-audit-and-judges.md](./references/prose-audit-and-judges.md). For full chapters or revisions, spawn a blind subagent using **Judge Template B** (cap at 2 total critique rounds across stacked skills). Protect every item on `naturalwriter`'s Keep List.
-
-## Compatibility With Other Skills
-
-- **Reports / Assignments (`naturalprose` alone OR `naturalprose` + `humanizer`):** `naturalprose` drives structure, burstiness, paragraph geometry, noun stability, and section-specific drafting; `humanizer` provides optional final surface-level AI-phrase cleanup. Never load `naturalwriter` or `creative-writing` for academic reports.
-- **Stories (`naturalprose` + `naturalwriter` + `creative-writing`):** `creative-writing` owns workflow, outlining, KB/canon (`story-memory`), and editorial stages; `naturalwriter` owns dialogue, character psychology/aliveness, L2/cross-cultural voices, and genre/NSFW dynamics; `naturalprose` owns **non-dialogue narrative prose** (rhythm jumps, paragraph asymmetry, finite-verb endings, exact noun stability, concrete grounding, and hard scene stops). See [references/prose-audit-and-judges.md](./references/prose-audit-and-judges.md) for full conflict precedence.
+4. **Audit:** Run `python3 scripts/audit_prose.py <file> --mode story`. For full chapters (`>= 600w`) or revisions, use the unified 2-pass parallel judge workflow (Pass A: Voice+Narration, Pass B: Continuity+Choreography) capped at 2 total rounds across stacked skills, preserving `Keep_Union`.
 
 ---
-
-<!-- FILE: naturalprose/references/empirical-mechanics.md -->
 
 # Empirical Mechanics of Human Prose
 
@@ -215,8 +204,6 @@ Use this lookup table during drafting and forensic audits. Report/corpus baselin
 | Homoglyphs / fake typos / spinner jank | **0** (hard zero) | Any `> 0` | Remove immediately; fix prose structure instead. |
 
 ---
-
-<!-- FILE: naturalprose/references/report-and-assignment-mode.md -->
 
 # Report and Assignment Mode
 
@@ -400,8 +387,6 @@ Run this five-point check before handing in any report or paper section:
 
 ---
 
-<!-- FILE: naturalprose/references/story-narration-mode.md -->
-
 # Story Narration Mode
 
 Operational playbook for **non-dialogue fiction prose**: scene description, physical action, environment, time and place transitions, narrative exposition, and non-spoken interiority.
@@ -504,9 +489,9 @@ Each rewrite below isolates non-dialogue narration to show all seven mechanics w
 > Marcus crept down the narrow stairwell, keeping his weight close to the wall to avoid creaking boards. However, the wooden treads groaned beneath his boots, echoing sharply through the dark stairwell. Meanwhile, footsteps paused somewhere on the landing above him, sending a spike of adrenaline through his veins. He reached the cellar door and gripped the rusted handle, pulling desperately against the swollen frame. Ultimately, the stubborn lock finally surrendered, allowing him to slip into the darkness below.
 
 **After (Physical Causality, Finite Verbs, Wide Beat Swings, Blunt Anchor):**
-> Marcus turned sideways on the back stairs and slid the outside edge of each boot along the stringer where the nails still held the wood tight against the wall. The third tread popped anyway. Upstairs, the slow pacing stopped right beside the banister, and for three seconds the only sound in the house was the refrigerator rattling in the kitchen behind him. He took the last four steps two at a time, braced one heel against the doorframe, and twisted the iron cellar lever hard to the left with both hands. The latch gave on the second turn. He pulled the door wide enough for his ribs and slid through before the hinges could whine.
+> Marcus turned sideways on the back stairs and slid the outside edge of each boot along the stringer where the nails still held the wood tight against the wall. The third tread popped anyway. Upstairs, the slow pacing stopped right beside the banister, and for three seconds the only sound in the house was the refrigerator rattling in the kitchen behind him. He took the last four steps two at a time. With one heel braced against the doorframe, he twisted the iron cellar lever hard to the left with both hands. The latch gave on the second turn. He pulled the door wide enough for his ribs and slid through before the hinges could whine.
 
-*What changed:* Eliminated `However,`, `Meanwhile,`, `Ultimately,`, and all four `-ing` tails. Connected every beat through physical cause and sound (wood pops -> upstairs pacing stops -> refrigerator rattles -> bracing heel -> latch gives). Swung sharply from a 29-word strain sentence straight into a 7-word finite anchor (`"The latch gave on the second turn."`).
+*What changed:* Eliminated `However,`, `Meanwhile,`, `Ultimately,`, all four `-ing` tails, and any 3-verb action chain (`A, B, and C` stacked in one breath—split compound physical effort into clean finite clauses). Connected every beat through physical cause and sound (wood pops -> upstairs pacing stops -> refrigerator rattles -> bracing heel -> latch gives). Swung sharply from a 29-word strain sentence straight into a 7-word finite anchor (`"The latch gave on the second turn."`).
 
 ---
 
@@ -553,8 +538,6 @@ Before handing a drafted scene to a `naturalwriter` judge pass or reader review,
 
 ---
 
-<!-- FILE: naturalprose/references/prose-audit-and-judges.md -->
-
 # Prose Audit, Stylometric Self-Check & Blind Judges
 
 Use this reference after drafting or revising non-dialogue prose in either Report Mode or Story Narration Mode. Every threshold below comes from our 6-PDF human corpus benchmark and targets publication-grade writing with zero artificial degradation.
@@ -579,14 +562,17 @@ Verify a draft manually on a 400 to 1,000 word sample, or run a quick word/regex
 | **Connectors & calibrated hedges** | Reports: formal openers **<= 0.55 / 1k**, plain hedges **5 to 11 / 1k**; Story: **0** essay connectors, perceptual hedges on inferences only | Sentence-initial essay stackers (`Furthermore,`, `Moreover,`, `Additionally,`, `Consequently,`), report hedges `< 2 / 1k`, or inflated prestige lexicon (`delve`, `pivotal`, `testament`, `underscore`, `seamless`, `robust`, `tapestry`, `realm`, `leverage`) | Cut unnecessary transition adverbs, move `however` mid-sentence in reports, or use physical causality in fiction. Swap prestige lexicon for plain accurate wording. |
 | **Integrity & grammar hygiene** | **Zero shortcuts**; clean, accurate grammar and punctuation | Homoglyph character swaps, invisible Unicode, deliberate typos, broken syntax, or synonym-spinner/paraphraser jank | Rewrite clean, natural sentences from first principles. Never degrade correctness to game detectors. |
 
-### Quick Script Check Recipe (Optional Verification)
+### Bundled Deterministic Audit Script (`scripts/audit_prose.py`)
 
-For long drafts (800+ words), compute stylometrics directly before running a judge pass:
-1. Strip code blocks, tables, citations/headers (and quoted spoken dialogue in Story Mode) to isolate non-dialogue prose.
-2. Split into sentences and compute mean adjacent `|len(s[i]) - len(s[i-1])|` (target 8 to 12 words) plus longest consecutive run within 18 to 24 words.
-3. Count sentences per paragraph and flag any run of 4+ paragraphs differing by <= 1 sentence.
-4. Regex-count trailing participial riders (`,\s+(highlighting|underscoring|ensuring|demonstrating|reflecting|allowing|providing|fostering|creating|suggesting|casting|leaving|signaling|showcasing|emphasizing|illustrating)\b`) normalized per 1,000 words (target <= 0.3).
-5. Count em dashes (`U+2014`), copula dodges (`serves as`, `stands as`, `plays a .* role`), `"not .* but"` frames, sentence-initial `Furthermore|Moreover|Additionally|Consequently|Overall,`, and non-ASCII homoglyphs (Cyrillic/Greek lookalikes inside Latin words: must be **0**).
+For drafts `>= 600 words`, run the bundled Python auditor before spawning blind judges:
+
+```bash
+python3 scripts/audit_prose.py <draft_file> --mode report   # Reports & assignments
+python3 scripts/audit_prose.py <draft_file> --mode story    # Fiction (splits narration vs. dialogue)
+python3 scripts/audit_prose.py <draft_file> --mode story --allow-low-burstiness
+```
+
+It deterministically computes mean adjacent `|Δ|`, 18-24w monotone runs, uniform paragraph streaks, prose em-dashes, trailing `-ing` riders and `A, B, and C` chains with `±7w` context snippets, copula dodges, essay connectors, homoglyphs (must be **0**), and Story Mode dialogue hygiene ceilings.
 
 ---
 
@@ -596,7 +582,7 @@ For short passages (under ~600 words), run the Quantitative Self-Check and judge
 
 ### Blind Judge Protocol
 1. **No priming:** Pass only the draft and minimal factual context. Omit drafting excuses, prompt history, and claims like *"I tried to make this sound more human."*
-2. **Diagnose only:** Judges locate flaws and prescribe minimal fix directions. The main writer applies edits while protecting the Keep List.
+2. **Unified 2-Pass Story Stack (`>= 600w`):** When stacked with `naturalwriter`, do not run Judge Template B as a separate 3rd pass. Fold its Story Narration checks into `naturalwriter` Pass A (parallel with Pass B: Continuity & Choreography) and protect `Keep_Union = Keep_A U Keep_B` during revision. Use Judge Template A standalone for Report Mode.
 3. **2-round cap:** Cap audit-and-revision cycles at **2 rounds** per section or chapter. Further passes flatten sentence contrast and reintroduce mechanical uniformity.
 
 ---

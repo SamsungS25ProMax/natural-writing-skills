@@ -1,33 +1,31 @@
-<!-- FILE: naturalwriter/SKILL.md -->
-
 ---
 name: naturalwriter
-description: >-
-  Write and revise natural, human-sounding fiction with living characters and
-  context-adaptive dialogue across every story format and genre, including
-  novels, short stories, fanfiction, serials, scripts, visual novels, romance,
-  doomed romance, horror, comedy, fantasy, sci-fi, slice-of-life, mature or
-  NSFW romance and erotica, and foreign-origin or non-native English (L2)
-  characters. Use when drafting, rewriting stiff dialogue, fixing prose that
-  sounds robotic, or auditing any story to eliminate both classic AI slop and
-  clipped, emotionless over-correction. Pairs cleanly with creative-writing
-  skills.
+description: Write and revise natural, human-sounding fiction with living characters, bounded unpredictability, context-fitting dark/gallows humor, and dynamic dialogue across every story format and genre, including novels, short stories, fanfiction, serials, scripts, visual novels, romance, doomed romance, horror, comedy, fantasy, sci-fi, slice-of-life, mature or NSFW romance and erotica, and foreign-origin or non-native English (L2) characters. Use when drafting, rewriting stiff dialogue, fixing prose that sounds robotic, or auditing any story to eliminate both classic AI slop and clipped, emotionless over-correction. Pairs cleanly with creative-writing skills and naturalprose.
 ---
+# NaturalWriter v2
 
-# NaturalWriter
+Eliminate robotic storytelling and flat characters across all fiction formats and genres while keeping emotional pulse, dark humor, bounded unpredictability, and distinct voice intact.
 
-Eliminate robotic storytelling and flat characters across all fiction formats and genres while keeping emotional pulse and distinct voice intact.
+## 10-Line Hard Gate (Always Active)
 
-## The Two-Wall Trap
+- **Escape Wall A (AI Slop):** Zero therapist-speak, zero `"not X, but Y"` narration contrasts (max 1 deliberate rhetorical rebuttal per chapter in dialogue), zero forced triads, zero bow-tie closers, zero stock somatic macros (`breath hitched`, `jaw clenched`, `eyes darkened`), and zero prose em-dashes (reserve em-dashes strictly for spoken interruptions or abrupt intrusive thoughts).
+- **Escape Wall B (Over-Correction):** Zero clipped 2-word Hemingway-Bot telegrams in warm/relaxed scenes, and respect per-400-word dialogue ceilings: max 1-2 ellipses, 0 pronoun stutters by default, max 1-2 vocative names, max 1 filler opener (`"Hey,"`, `"Look,"`, `"Wait,"`) per speaker per exchange, and max 1 trailing `", okay?"` tag per scene.
+- **Voice Before Plot:** Calibrate every line on Character x Relationship x Context; strip tags on 6-12 lines and verify speakers diverge on rhythm and syntax alone.
+- **Bounded Unpredictability:** Set `[Voice | Stress/Residue | 1-2 Never-Breaks]` before drafting. Allow non-optimal beats that break habit, politeness, or the expected AI scene script, never a `Never-Break` core value.
+- **In-Character Humor & Misfires:** Ban winking authorial meta-snark; allow dark, gallows, or nervous humor across all temperaments when it exposes coping, fatigue, or denial, and let jokes misfire into silence instead of smoothing them over.
+- **Stay In-Character Under Heat/Stress:** Never flatten distinct voices into romance-bot, erotica-bot, or action-hero templates; track hands, clothes, weight, and props cleanly.
+- **Altered States:** Render drunkenness, exhaustion, or shock through associative leaps, looping grievances, and sudden quiet drops, never cartoon slurring.
+- **Asymmetric Exits:** Reject tidy `friction -> neat confession -> mutual softening` plot rails; end with emotional temperature shifted in a way neither character planned.
+- **Ask Before Guessing:** When missing voice, L2 proficiency, localization mode, or heat boundaries would shift the scene, state a brief default and ask once in a compact block.
+- **Unified 2-Pass Audit (`>= 600w`):** Run `scripts/audit_prose.py --mode story` (from `naturalprose`), then run 2 parallel blind judge passes (Pass A: Voice+Narration, Pass B: Continuity+Choreography), preserving `Keep_Union = Keep_A U Keep_B` across at most 2 revision rounds.
 
-AI fiction breaks against two opposite walls. Stay clear of both:
+## Cross-Skill Handoff Block
 
-1. **Wall A (Classic AI Slop):** Therapist-speak dialogue, symmetrical ping-pong banter, `"not X, but Y"` narration contrasts, forced triads, tidy-summary scene closers, universal stock tells (`breath hitched`, `jaw clenched`, `eyes darkened`, `electricity shot down her spine`), purple romance/erotica euphemisms, and interchangeable voices.
-2. **Wall B (Over-Correction):**
-   - **Wall B1 (Hemingway-Bot / Clipped Telegrams):** Applying essay anti-slop rules blindly to fiction, creating choppy 2-word exchanges (`"Hurt?" / "Bad." / "Walk?" / "Can."`) and icy stoicism that drains feeling out of grief, comedy, or romance.
-   - **Wall B2 (Stammer-Bot / Filler Spam):** Over-correcting Wall B1 by scattering ellipses (`...`), `"Hey,"` openers, and trailing `", okay?"` tags across routine lines.
-
-Human fiction lives between the walls: concrete, emotionally audible, uneven in rhythm, and shaped by who is speaking, to whom, and under what pressure.
+- **With `naturalprose`:** `naturalwriter` owns spoken dialogue, voice fingerprints, character psychology, L2/cultural voices, genre/NSFW dynamics, and `Keep_A`; `naturalprose` owns non-dialogue narration cadence, finite-verb endings, exact noun stability, hard stops, and `scripts/audit_prose.py`.
+- **With `creative-writing` / `story-workflow`:** Those skills own outlining, KB/canon memory, and editorial stages; count `naturalwriter` judge rounds toward any active workflow's critique cap.
+- **With `humanizer` / `stop-slop`:** Keep their Wall A narrator bans; override nonfiction bans on spoken softeners, hedges, imperfect spoken grammar, and load-bearing adverbs.
+- **Single Canonical Precedence Matrix:** Defer all cross-skill conflict resolution to `naturalprose/references/prose-audit-and-judges.md`.
+- **Zero Duplication:** Never run a third separate judge pass when stacked; Pass A combines `naturalwriter` Voice/Aliveness with `naturalprose` Narration checks.
 
 ## Progressive Loading Map
 
@@ -35,45 +33,23 @@ Load only the reference module(s) relevant to the current pass:
 
 | Need | Load Module |
 | :--- | :--- |
-| Dynamic context × character × relationship dialogue, era-matched glue, group dynamics, over-correction ceilings | [references/dialogue-engine.md](./references/dialogue-engine.md) |
-| Making characters feel alive: contradictions, emotional residue, embodied habits, asymmetric agency, killing stock tells | [references/living-characters.md](./references/living-characters.md) |
-| Solving the anti-slop paradox in narration, psychic distance, 1st/2nd/3rd POV interiority, rhythm contrast, unresolved endings | [references/narrative-humanity.md](./references/narrative-humanity.md) |
-| Format & genre craft with Before/After examples (novels, short stories, fanfic/AU, serials, VN/scripts; Romance, NSFW/Erotica, Horror, Comedy, Sci-Fi/Fantasy, Slice-of-Life) | [references/genres-and-formats.md](./references/genres-and-formats.md) |
-| Foreign-origin, anime/manga/game localization, and non-native English (L2) characters, author-blindness safety, and clarification prompts | [references/multilingual-and-cultural.md](./references/multilingual-and-cultural.md) |
-| Read-aloud tests, spatial/body continuity checks, blind subagent judge templates, and skill precedence rules | [references/anti-robot-audit.md](./references/anti-robot-audit.md) |
-
-## Non-Negotiable Core Principles
-
-1. **Dialogue Is Dynamic, Never Static.** Calibrate every spoken line along three axes before drafting:
-   - **Character:** temperament, verbal habits, class/education, humor, emotional openness.
-   - **Relationship:** how this speaker code-switches for a lover vs. a stranger, boss, sibling, or rival.
-   - **Context:** casual banter, panic, fatigue, simmering fight, grief, tenderness, or physical intimacy.
-   - Keep conversational glue appropriate to the character's **era, class, and world** (modern `"I mean / you know / come on"` vs. historical/formal `"surely / for all that / still"`). Reserve clipped fragments for moments that earn them (shock, cold fury, emergencies, or a genuinely terse speaker).
-2. **Characters Have Friction and Residue.** Real people hold competing wants, snap at people they love, apologize badly, misread cues, fixate on tiny details when overwhelmed, and carry emotional hangovers into the next scene. Drop neat therapy resolutions and symmetrical 1-to-1 banter volleys.
-3. **Stay In-Character Under Heat or Stress (Including Intimate / NSFW Scenes).** Never melt distinct characters into generic romance-bot or action-hero templates when intensity spikes. A shy character stays flustered; a deflective character still cracks crooked half-jokes until overwhelmed. Track physical choreography, weight, clothes, and hands cleanly.
-4. **Strip Narrator Slop, Keep Human Pulse.** Cut `"not X, but Y"` contrasts in narration (max 1 deliberate rhetorical rebuttal per chapter in dialogue), forced triads, bow-tie moral endings, em-dash crutches in prose (reserve em dashes strictly for spoken interruptions or abrupt intrusive thoughts), and universal somatic macros (`breath hitched`, `jaw clenched`). Keep warmth, honest vulnerability, and uneven rhythm in close-POV thoughts and speech.
-5. **Respect Over-Correction Ceilings.** Never trade clipped speech for stammering. Per ~400 words of dialogue-heavy prose: max 1 to 2 ellipses (`...`), 0 pronoun stutters by default, max 1 to 2 vocative names, max 1 filler opener (`"Hey,"`, `"Look,"`, `"Wait,"`) per speaker per exchange, and max 1 trailing `", okay?"` filler tag per scene (standalone responsive check-ins like `"Okay?"` during intimacy or injury care do not count as filler).
-6. **Ask Before Guessing When Unsure.** Just like `creative-writing` workflows, whenever an unanswered detail would noticeably change how a character speaks or acts (such as nationality or native language, English proficiency tier, anime/game localization style, bilingual code-switching, age, relationship dynamic, or mature content boundaries), state a brief default read and ask only the specific clarifying questions needed, all at once, before drafting. Never invent untranslated sentences in a language the author cannot read and verify.
+| Dynamic context x character x relationship dialogue, altered states, failed bids, group dynamics, ceilings | [references/dialogue-engine.md](./references/dialogue-engine.md) |
+| Living characters: contradictions, emotional residue, `Never-Breaks` anchor, Bounded Unpredictability | [references/living-characters.md](./references/living-characters.md) |
+| Narrative humanity core card: psychic distance, POV interiority, rhythm contrast, unresolved endings | [references/narrative-humanity.md](./references/narrative-humanity.md) |
+| Format & genre craft: Romance, NSFW/Erotica, Comedy & Dark/Gallows Humor, Horror, Sci-Fi/Fantasy, Slice-of-Life | [references/genres-and-formats.md](./references/genres-and-formats.md) |
+| Foreign-origin, anime/manga/game localization, and non-native English (L2) characters | [references/multilingual-and-cultural.md](./references/multilingual-and-cultural.md) |
+| Read-aloud tests, choreography checks, unified 2-pass blind judge templates (`Keep_Union`) | [references/anti-robot-audit.md](./references/anti-robot-audit.md) |
 
 ## Execution Workflow
 
-1. **Calibrate Before Drafting (and Clarify Gaps):** Pick format, genre, POV psychic distance, and each character's voice fingerprint. Load [references/dialogue-engine.md](./references/dialogue-engine.md), [references/genres-and-formats.md](./references/genres-and-formats.md), and [references/multilingual-and-cultural.md](./references/multilingual-and-cultural.md) (for foreign-origin, anime/game, or non-native English characters) as needed. If key character voice or proficiency details are missing, ask targeted clarifying questions in one compact turn before writing.
-2. **Draft for Aliveness First:** Write the full scene around competing wants, unspoken stakes, and concrete sensory cues rather than sterile minimalism.
-3. **Run the Two-Wall Audit:**
-   - For short scenes (under ~600 words), run both passes yourself cleanly after drafting.
-   - For full chapters, multi-scene drafts, or revision requests, spawn two independent blind judge subagents using the ready-made prompts in [references/anti-robot-audit.md](./references/anti-robot-audit.md):
-     - **Judge Pass 1 (Voice & Aliveness):** Catch Wall A slop, Wall B1 clipped telegrams, Wall B2 filler spam, and OOC convergence under heat or stress. Build a 2 to 3 item **Keep List** of alive lines/beats that revision must preserve.
-     - **Judge Pass 2 (Logic & Choreography):** Catch spatial/body impossibilities (hands, clothes, props, distances, timelines), emotional amnesia, and broken genre payoff.
-4. **Revise Only What Failed:** Protect everything on the Keep List. Cap critique-and-revision cycles at 2 rounds per chapter so polishing never sands away human texture.
-
-## Compatibility With Other Skills
-
-- **With `creative-writing` and `creative-writing-skills`:** Use those skills for project setup, outlining, KB/canon memory (`story-memory`), prose modes, and editorial stages. When loaded alongside `creative-writing-craft`, `naturalwriter` governs living dialogue cadence, over-correction ceilings, character aliveness, and format/genre (including mature/NSFW) calibration. Count `naturalwriter` judge passes toward any active workflow's critique limit (such as `story-workflow`).
-- **With `stop-slop` and `humanizer`:** Follow their bans on classic Wall A narrator tells (`"not X, but Y"`, forced triads, tidy closers, purple buzzwords, em-dash prose crutches). **Override** nonfiction rules that ban conversational softeners, hedges, imperfect spoken grammar, spoken or load-bearing narrative adverbs, and powerless/acted-upon passive voice.
+1. **Calibrate Before Drafting:** Pick format, genre, POV psychic distance, and a 1-line anchor per character (`[Voice | Stress/Residue | 1-2 Never-Breaks]`). Load only needed modules. Ask clarifying questions once if key voice or L2 details are missing.
+2. **Draft for Aliveness First:** Write around competing wants, unspoken stakes, concrete sensory cues, and at least one non-optimal in-character beat that resists safe plot rails.
+3. **Run Deterministic + Blind Two-Pass Audit:**
+   - Under ~600 words: self-audit with both pass rubrics after drafting.
+   - At `>= 600 words` (full scenes, chapters, or revisions): run `python3 scripts/audit_prose.py <draft> --mode story` (if `naturalprose` is present), then spawn **Pass A (Voice + Narration)** and **Pass B (Continuity, Choreography & Beat-Rail Realism)** in parallel using [references/anti-robot-audit.md](./references/anti-robot-audit.md).
+4. **Revise Surgically:** Protect every item in `Keep_Union = Keep_A U Keep_B`. Cap critique-and-revision cycles at 2 rounds per chapter so polishing never sands away human texture.
 
 ---
-
-<!-- FILE: naturalwriter/references/dialogue-engine.md -->
 
 # Dialogue Engine: Dynamic, Context- & Character-Driven Speech
 
@@ -113,6 +89,8 @@ Build every speaking character around concrete syntactic and pragmatic habits ra
 | **Blunt / Guarded** | Tight declaratives; low filler; drops softeners when stressed | Answers the narrow literal slice; refuses to volunteer feelings | Strips sentiment out of facts; pushes back with dry understatement | Short sentences that sound final; avoids rhetorical questions; tracks risk/utility |
 | **Formal / Aloof** | Complete clauses; controlled subordination; sparse contractions | Evasive through courtesy, precision, or procedural framing | Weaponizes politeness when angry; warmth shows only as minor concessions | Deliberate lexical choices; pauses before answering; notices status and protocol |
 | **Chaotic / Impulsive** | Associative leaps; fragments mixed with sudden long bursts | Blurts first, edits out loud second | Overshares or escalates fast, then backpedals with abrupt honesty | Vivid rough imagery, rhetorical leaps, talks over beats, follows shiny details |
+
+**Cross-Temperament Humor Note:** Humor is not owned by Chatty/Deflective characters—see `genres-and-formats.md` §B.3 for how Blunt, Formal, Quiet, and Irreverent voices deliver dark or dry humor.
 
 **Voice-Blind Test:** Strip all dialogue tags and action beats from 6–12 consecutive lines. If you cannot identify who spoke each line from sentence length, rhythm, and word choice alone, the voices have collapsed to the statistical mean. Rewrite until they diverge.
 
@@ -155,6 +133,7 @@ Emotional state bends a character's baseline voice while keeping its underlying 
 | **Tender Vulnerability** | Uneven: starts tight, loosens mid-sentence, risks plainness | Hesitation before the real clause; quiet action beats instead of speeches | Softeners appear naturally (`"I know it's stupid, but..."`); sincerity without therapy jargon |
 | **Flirtation / Heat** | Playful push-pull; shorter turns as tension narrows, slower cadence | Charged pauses; leaning on double meanings; quieter volume | Banter shifts from clever to direct; teasing drops off when real desire surfaces |
 | **Deception / Hiding Something** | Either over-detailed (volunteering alibis) or suspiciously tidy | Micro-repairs, too-fast answers, abrupt subject pivots | Flouting relevance; answering a slightly different question than the one asked |
+| **Altered States (Drunk / Severe Sleep Loss / Fever)** | Associative leaps, looping on one trivial grievance, over-correcting dignity; never cartoon slurring (`"shhh"`, `"hic"`) | Sudden volume drops, abrupt mid-thought pivots, delayed reaction beats | Lowered filter exposes raw wants or morbid practicality, followed by sudden quiet exhaustion |
 
 #### When Clipped Speech Works vs. When It Ruins a Scene
 - **Clipped speech WORKS when:** acute shock, military/tactical comms, physical exertion/out of breath, cold fury clamping down so a character won't explode, deliberate stonewalling.
@@ -196,6 +175,7 @@ Instead of robotic stuttering (`"I—I didn't—"`), use **syntactic repair** wh
 Break 1-to-1 ping-pong symmetry (where Character A gives 12 words and Character B reliably returns 12 words):
 - **Weight imbalance:** Let one nervous or angry character spill four sentences while the other replies with `"Are you done?"` or a single look.
 - **Talking past each other:** Character A is worried about embarrassment; Character B is worried about money. Let them run on parallel tracks for three exchanges before either notices they aren't having the same conversation.
+- **Failed conversational bids (no per-scene quotas):** Real speech includes bids that simply flop with no comeback—a joke nobody laughs at, a tangent abandoned mid-thought when the room doesn't bite, or a half-heard premise answered on the wrong track. Let small misalignments sit without smoothing them into witty banter.
 
 ### 5. Answering the Emotion, Not the Literal Question
 - Literal question: *"Did you lock the back door?"*
@@ -292,8 +272,6 @@ When fixing stiff AI dialogue, enforce these hard ceilings per **~400-word scene
 | **Symmetrical Rebuttals** (`"It's not X, it's Y."`) | **Max 1 per chapter** | Rare deliberate rhetorical contrast | Answer sideways, interrupt, or let an action carry the contrast |
 
 ---
-
-<!-- FILE: naturalwriter/references/living-characters.md -->
 
 # Living Characters: Eliminating Puppet Syndrome
 
@@ -410,8 +388,10 @@ A living character does not keep the same voice, patience, and guard from Chapte
 | **Injury, Illness, or Lingering Shock** | Narrowed range; irritable insistence on independence or sudden quiet compliance | Attention shrinks to immediate physical effort; flinches or pauses at mundane triggers without announcing why |
 
 **Pre-Draft Scene-Entry State Anchor:** Before drafting a continuing chapter or scene, jot a 1-line scratch header for each major character on stage and carry it through the exchange:
-`[Voice baseline | Current stress/fatigue | Carryover residue from prior scene]`
-*(Example: `[Guarded nurse, dry humor | 14 hours on feet, sore ribs | Still stung by her brother's accusation in Ch. 4]`)*
+`[Voice baseline | Current stress/fatigue | Carryover residue | 1-2 Never-Breaks]`
+*(Example: `[Guarded nurse, dry humor | 14 hours on feet, sore ribs | Still stung by Ch. 4 | Never-Breaks: won't abandon a patient; won't beg for sympathy]`)*
+
+**Bounded Unpredictability Rule:** Real people rarely take the most plot-efficient turn. Allow a non-optimal beat that violates *habit, politeness, or the scene's expected AI script* (e.g., fixating on a petty grievance, cracking a misfired dark joke, or leaving early)—driven by an existing want, blind spot, or hidden canon motive, **never** a `Never-Break` core value.
 
 ---
 
@@ -428,8 +408,6 @@ Run this fast diagnostic on any drafted scene before finalizing:
 7. **Symmetry Check:** Is the conversational weight uneven where it should be, rather than polite 1-to-1 ping-pong?
 
 ---
-
-<!-- FILE: naturalwriter/references/narrative-humanity.md -->
 
 # Narrative Humanity
 
@@ -560,7 +538,11 @@ Hard-cut directly into the next live moment and orient the reader in the first l
 
 ---
 
-<!-- FILE: naturalwriter/references/genres-and-formats.md -->
+## Canonical Precedence Note
+
+For full cross-skill conflict precedence (`naturalwriter` + `naturalprose` + `creative-writing` + `humanizer`) and deterministic stylometrics (`scripts/audit_prose.py`), follow the single canonical matrix in `naturalprose/references/prose-audit-and-judges.md`.
+
+---
 
 # Genres & Formats
 
@@ -693,7 +675,9 @@ Don't cut on an idealized climax or a tidy poetic closing line. Let the scene la
   - Cut *"Well, THAT just happened"*, *"He's right behind me, isn't he?"*, *"So... awkward"*, and self-aware meta-commentary that winks at the audience.
   - Stop giving every character the exact same rapid-fire sarcastic voice where every setup gets a symmetrical 3-beat comeback.
 - **Use asymmetry and deadpan timing.** Let a joke miss. Let one character refuse to play along (*"No, seriously, where did you get a goat?"*). Cut the explanatory follow-up line right after the punchline: if the beat is funny, stop talking and move on.
-- **Protect serious moments.** Never puncture earned dread, grief, or sincerity with a forced snarky deflection just to keep a "witty" quota up.
+- **Separate authorial snark from in-character dark/gallows humor.** Ban winking meta-snark that breaks tension just for a laugh; allow morbid, taboo, or nervous humor when it *reveals* character coping, fatigue, or denial—let it heighten the dread instead of resetting the mood.
+- **Match the joke to the temperament & let it misfire.** Blunt characters go drier, Formal ones absurdly precise, Quiet ones drop one deadpan line, Irreverent ones joke straight into the teeth of grief or danger (never a pun-bot loop).
+- **Stop on the button; trust discomfort.** Cut post-punchline explanations. If a joke lands cruel, flat, or too early, leave the silence or wrong-footed reaction on the page (`"Not now."`) instead of smoothing it over.
 
 ---
 
@@ -718,8 +702,6 @@ Don't cut on an idealized climax or a tidy poetic closing line. Let the scene la
 - **Trust ordinary dialogue.** Real domestic conversation overlaps, changes topics abruptly, and leaves half its meaning in tone and timing.
 
 ---
-
-<!-- FILE: naturalwriter/references/multilingual-and-cultural.md -->
 
 # Multilingual, Non-Native & Cross-Cultural Voices
 
@@ -863,8 +845,6 @@ Keep it tight (3 to 5 quick bullets, never an exhausting form). Example:
 
 ---
 
-<!-- FILE: naturalwriter/references/anti-robot-audit.md -->
-
 # Anti-Robot Audit & Verification Rubric
 
 Use this reference to audit fiction drafts for robotic patterns, wooden dialogue, continuity slips, and genre-flatness, without accidentally scrubbing the warmth and messiness out of the prose.
@@ -975,10 +955,11 @@ Compare the character's dialogue and close-POV narration in the current scene ag
 
 Run **two separate, focused judge passes** after drafting. When subagents are available (e.g., `invoke_subagent` with `TypeName` `critic` or `self`), spawn each pass in a clean context with **no author rationale or excuses**. Pass only the text and the minimal canon/brief facts listed below. When working solo, run Pass 1 completely, log its findings, then reset stance and run Pass 2 before revising.
 
-### Execution Protocol
-1. **Keep judges blind to drafting struggles:** Never tell a judge *"I tried to make this less robotic"* or *"I'm worried the dialogue feels stiff."* Priming biases the audit.
-2. **Resolve judge conflicts deliberately:** If Judge 2 flags an unclear physical beat and Judge 1 warns against over-explaining, fix it with **one concrete physical verb or spatial anchor**, never a clinical paragraph of choreography.
-3. **Respect the 2-round critique cap:** `naturalwriter` enforces a hard cap of **two full critique-and-revision rounds** per chapter or scene (counting toward any active workflow's critique limit, such as `story-workflow`). Over-polishing past two rounds destroys natural rough edges and reintroduces Mode B flatness.
+### Execution Protocol (Unified 2-Pass Parallel Architecture, `>= 600w`)
+1. **Run deterministic script first (when `naturalprose` is present):** Execute `python3 scripts/audit_prose.py <draft> --mode story` before spawning judges so mechanical counts (burstiness, `-ing` riders, em-dashes, ceilings) are already measured.
+2. **Spawn Pass A and Pass B in parallel (`>= 600w`):** Keep both judges blind to drafting struggles. When `naturalprose` is stacked, **Pass A** covers both `naturalwriter` Voice/Aliveness and `naturalprose` Story Narration checks (no separate 3rd judge pass).
+3. **Protect `Keep_Union` & resolve conflicts cleanly:** Merge both judges' keep lists (`Keep_Union = Keep_A U Keep_B`) and protect every item during revision. If Pass B flags an unclear physical beat and Pass A warns against over-explaining, fix it with **one concrete physical verb or spatial anchor**.
+4. **Respect the 2-round critique cap:** Enforce a hard cap of **two full critique-and-revision rounds** per chapter or scene across all stacked skills.
 
 ---
 
@@ -1012,7 +993,9 @@ Diagnose strictly; do not rewrite the draft. Audit for BOTH failure modes of AI 
    - Voice drift (does any character drift into generic narrator-speak or sudden eloquence?)
    - In-character under heat/stress (verify characters stay themselves during intimacy, panic, grief, or high-stakes action instead of melting into generic romance-bot, erotica-bot, or action-hero archetypes)
    - Foreign-origin / L2 / localization naturalness (if applicable: flag phonetic accent caricature, random broken English that lowers adult intelligence, robotic textbook translationese, cringe anime dub-slop, inconsistent L1 transfer, or unverifiable untranslated foreign sentences when the author cannot read that language)
-   - Human contradiction (do characters hold real tensions instead of acting like single-trait tropes?)
+   - Human contradiction & bounded unpredictability (do characters hold real tensions without breaking core `Never-Breaks`?)
+   - AI plot-rail & asymmetric exit check (flag predictable `setup -> polite friction -> neat confession -> mutual softening` symmetry; reward asymmetric exits where emotional temperature shifts in a way neither character planned, plus in-character dark/gallows humor or misfires that fit the moment)
+   - Narration cadence (when stacked with `naturalprose`): flag uniform paragraph streaks, trailing `-ing` riders, epithet cycling, 3-verb action chains, and essay connectors
 
 ### Output Format (Strict)
 1. **Verdict:** `PASS` / `MINOR POLISH` / `REVISE` + 2-sentence diagnosis (explicitly naming whether drift leans Mode A, Mode B, or mixed).
@@ -1059,6 +1042,7 @@ Diagnose strictly; do not rewrite the draft. Ignore prose polish except where it
 3. **Logic & Genre Payoff Findings:**
    | Severity (High/Med/Low) | Location / Exact Quote | Category (Choreography / Continuity / Causality / Pacing / Genre Payoff) | Issue | Concrete Fix Direction |
 4. **Unintended Side-Effects Check:** Note any fix that risks making the scene clinical or over-explained so the reviser keeps corrections lean.
+5. **Keep List (`Keep_B`, 2 to 3 items):** Grounded physical/choreographic or asymmetric-exit beats that work cleanly and must be preserved in `Keep_Union`.
 ```
 
 ---
